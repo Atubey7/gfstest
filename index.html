@@ -547,12 +547,13 @@ async function fetchDocx(src){
    so people without access to the SharePoint file see nothing. Fill in AUTH below. */
 const AUTH = {
   clientId: "YOUR-APP-CLIENT-ID",   // Entra ID > App registrations > your app > Application (client) ID
-  tenantId: "YOUR-TENANT-ID",       // Directory (tenant) ID
+  tenantId: "3af9518f-a33f-477c-8d1b-6579ec375f85", // WebBeds (wtgrp) Directory (tenant) ID
 };
 const SCOPES = ["Files.Read.All", "Sites.Read.All"];
 let tokenPromise = null;
 function getToken(){
   return tokenPromise ||= (async () => {
+    if (!/^[0-9a-f-]{36}$/i.test(AUTH.clientId)) throw new Error("the app's client ID has not been set in the AUTH block yet");
     if (!/^https?:$/.test(location.protocol)) throw new Error("open the hub from a web address (http/https), not as a local file");
     const msal = new PublicClientApplication({
       auth: { clientId: AUTH.clientId, authority: `https://login.microsoftonline.com/${AUTH.tenantId}`,
